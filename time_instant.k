@@ -4,8 +4,7 @@ import std;
 
 struct Instant { sec: i64, nano: i64 }
 fn from_unix(n: i64) -> Instant {
-    var sec = n / 1000000000; var rem = n % 1000000000;
-    if rem < 0 { sec -= 1; rem += 1000000000; } return Instant { sec, rem };
+    return Instant { div_euclid(n, 1000000000), n % 1000000000 };
 }
 fn to_unix(sec: i64, ns: i64) -> i64, bool {
     if ns < 0 || ns >= 1000000000 || sec < -9223372037 || sec > 9223372036 { return 0, false; }
